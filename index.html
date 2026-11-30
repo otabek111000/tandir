@@ -1,1 +1,219 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tandir – issiq non va shirinliklar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f3ee;--ink:#1d2a44;--muted:#5b6578;--card:#ffffff;--line:#d9d3c7;--accent:#c2381f;--accent-ink:#ffffff;--leaf:#2f6b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121826;--ink:#f1ede4;--muted:#a3adc2;--card:#1b2437;--line:#2b3650;--accent:#ff7a59;--accent-ink:#1a1209;--leaf:#7fd1a4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121826;--ink:#f1ede4;--muted:#a3adc2;--card:#1b2437;--line:#2b3650;--accent:#ff7a59;--accent-ink:#1a1209;--leaf:#7fd1a4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.btn,.price{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 24px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+.hero{padding:48px 0 40px}
+.hero h1{font-size:clamp(40px,9vw,84px);line-height:.98;letter-spacing:-.035em;margin:0 0 20px;font-weight:800;max-width:11ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:19px;margin:0 0 26px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:13px 22px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+h2{font-size:32px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item .em{font-size:38px;line-height:1}
+.item h3{margin:6px 0 0;font-size:20px}
+.item p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800;font-size:18px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.qty span{min-width:20px;text-align:center;font-weight:600}
+.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:22px}
+.order h3{margin:0 0 8px}
+.order ul{list-style:none;margin:0 0 12px;padding:0}
+.order li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;font:800 20px "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:14px}
+.empty{color:var(--muted)}
+.note{margin-top:10px;color:var(--leaf);min-height:1.4em}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.info h3{margin:0 0 4px;font-size:18px}
+.info p{margin:0;color:var(--muted)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 15px;font:500 15px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input,.form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.bar input{flex:1;min-width:160px;width:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.form .full{grid-column:1/-1}
+.fee{color:var(--muted);font-size:15px;margin:-6px 0 10px;min-height:1.2em}
+.theme{margin-left:18px;background:transparent;border:2px solid var(--line);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:17px;color:var(--ink)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rev blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rev cite{display:block;margin-top:10px;font:600 15px "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:var(--muted)}
+.stars{color:var(--accent);letter-spacing:2px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font:600 18px "Bricolage Grotesque",system-ui,sans-serif}
+details p{margin:8px 0 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Tandir</div>
+  <nav><a href="#menyu">Menyu</a><a href="#sharhlar">Sharhlar</a><a href="#savollar">Savollar</a><a href="#aloqa">Aloqa</a><button class="theme" id="theme" aria-label="Rejimni almashtirish">◐</button></nav>
+</header>
+
+<div class="hero">
+  <h1>Tandirdan yangi uzilgan non.</h1>
+  <p>Har kuni ertalab 6:00 da pishiriladi. Issiq non, somsa va shirinliklar — buyurtma bering, vaqtida tayyor boʻladi.</p>
+  <a class="btn" href="#menyu">Menyuni koʻrish</a>
+</div>
+
+<section id="menyu">
+  <h2>Menyu</h2>
+  <p class="sub">Kerakli mahsulotni tanlang, pastda buyurtmangiz yigʻiladi.</p>
+  <div class="bar"><div class="chips" id="chips"><button class="chip" aria-pressed="true">Hammasi</button><button class="chip" aria-pressed="false">Non</button><button class="chip" aria-pressed="false">Somsa</button><button class="chip" aria-pressed="false">Shirinlik</button><button class="chip" aria-pressed="false">Ichimlik</button></div><input id="search" type="search" placeholder="Qidirish…" aria-label="Mahsulot qidirish"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="none" hidden>Hech narsa topilmadi.</p>
+
+  <div class="order" aria-live="polite">
+    <h3>Buyurtmangiz</h3>
+    <ul id="lines"></ul>
+    <div class="form">
+      <label>Ismingiz<input id="name" autocomplete="name"></label>
+      <label>Telefon<input id="phone" type="tel" autocomplete="tel" placeholder="+998"></label>
+      <label>Olish usuli<select id="mode"><option value="olib">Oʻzim olib ketaman</option><option value="yetkazish">Yetkazib berish</option></select></label>
+      <label id="addr" hidden>Manzil<input id="address" autocomplete="street-address"></label>
+      <label class="full">Izoh<input id="comment" placeholder="Masalan: soat 18:00 ga tayyor boʻlsin"></label>
+    </div>
+    <div class="fee" id="fee"></div>
+    <div class="total"><span>Jami</span><span id="sum">0 soʻm</span></div>
+    <button class="btn" id="send">Buyurtmani nusxalash</button>
+    <div class="note" id="note"></div>
+  </div>
+</section>
+
+<section id="sharhlar">
+  <h2>Mijozlar fikri</h2>
+  <p class="sub">Har kuni oʻnlab oilalar bizdan non oladi.</p>
+  <div class="rev">
+    <blockquote><span class="stars">★★★★★</span><p>Non har safar issiq keladi. Somsasi esa ajoyib.</p><cite>Dilnoza, Chilonzor</cite></blockquote>
+    <blockquote><span class="stars">★★★★★</span><p>Toʻy uchun 200 ta somsa buyurtma qildik, aytilgan vaqtda tayyor edi.</p><cite>Jasur, Yunusobod</cite></blockquote>
+    <blockquote><span class="stars">★★★★☆</span><p>Chak-chak mazali, faqat kechqurun tez tugab qoladi.</p><cite>Malika, Sergeli</cite></blockquote>
+  </div>
+</section>
+
+<section id="savollar">
+  <h2>Koʻp soʻraladigan savollar</h2>
+  <details><summary>Yetkazib berish qancha turadi?</summary><p>100 000 soʻmdan kam buyurtmalarga 10 000 soʻm. Undan katta buyurtmalarga yetkazish bepul.</p></details>
+  <details><summary>Katta buyurtmani oldindan berish kerakmi?</summary><p>Ha, 50 donadan koʻp buyurtma uchun kamida bir kun oldin yozing.</p></details>
+  <details><summary>Qanday toʻlov qabul qilinadi?</summary><p>Naqd pul va karta orqali, olib ketishda yoki kuryerga.</p></details>
+</section>
+
+<section id="aloqa">
+  <h2>Aloqa</h2>
+  <div class="info">
+    <div><h3>Manzil</h3><p>Toshkent sh., Chilonzor tumani, 7-kvartal</p></div>
+    <div><h3>Ish vaqti</h3><p>Har kuni 6:00 – 21:00</p></div>
+    <div><h3>Telefon</h3><p>+998 90 123 45 67</p></div>
+  </div>
+</section>
+
+<footer>© 2026 Tandir. Buyurtma matnini nusxalab, Telegram yoki SMS orqali yuboring.</footer>
+</div>
+
+<script>
+var items=[
+ {id:1,e:"🫓",n:"Patir non",d:"Qalin, xushboʻy, tandirda pishgan",p:8000},
+ {id:2,e:"🥟",n:"Somsa (goʻshtli)",d:"Qatlama xamir, yangi goʻsht",p:12000},
+ {id:3,e:"🥐",n:"Yupqa somsa",d:"Qovoqli, yumshoq va yengil",p:9000},
+ {id:4,e:"🍯",n:"Chak-chak",d:"Asalli, 250 g quti",p:35000},
+ {id:5,e:"🍪",n:"Qoʻl pechenyesi",d:"Yongʻoqli, 500 g",p:40000},
+ {id:6,e:"🫖",n:"Qora choy",d:"Termos, 1 litr",p:15000}
+];
+var cart={};try{cart=JSON.parse(localStorage.getItem("tandir-cart")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("tandir-cart",JSON.stringify(cart))}catch(e){}}
+var cats={1:"Non",2:"Somsa",3:"Somsa",4:"Shirinlik",5:"Shirinlik",6:"Ichimlik"};
+function fmt(n){return n.toLocaleString("ru-RU")+" soʻm"}
+var grid=document.getElementById("grid");
+items.forEach(function(it){
+  var d=document.createElement("div");d.className="item";d.dataset.cat=cats[it.id];
+  d.innerHTML='<div class="em" aria-hidden="true">'+it.e+'</div><h3>'+it.n+'</h3><p>'+it.d+'</p><div class="row"><span class="price">'+fmt(it.p)+'</span><div class="qty"><button aria-label="Kamaytirish: '+it.n+'" data-id="'+it.id+'" data-d="-1">−</button><span id="q'+it.id+'">0</span><button aria-label="Koʻpaytirish: '+it.n+'" data-id="'+it.id+'" data-d="1">+</button></div></div>';
+  grid.appendChild(d);
+});
+grid.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var id=+b.dataset.id,dl=+b.dataset.d;
+  cart[id]=Math.max(0,(cart[id]||0)+dl);
+  render();
+});
+function render(){
+  var lines=document.getElementById("lines"),sum=0,html="";
+  items.forEach(function(it){
+    var q=cart[it.id]||0;
+    document.getElementById("q"+it.id).textContent=q;
+    if(q){sum+=q*it.p;html+="<li><span>"+it.n+" × "+q+"</span><span>"+fmt(q*it.p)+"</span></li>"}
+  });
+  lines.innerHTML=html||'<li class="empty">Hozircha boʻsh</li>';
+  var del=document.getElementById("mode").value==="yetkazish";
+  var fee=(del&&sum>0&&sum<100000)?10000:0;
+  document.getElementById("fee").textContent=!del||!sum?"":(fee?"Yetkazib berish: "+fmt(fee)+" (100 000 soʻmdan boshlab bepul)":"Yetkazib berish: bepul");
+  document.getElementById("sum").textContent=fmt(sum+fee);
+  save();
+  document.getElementById("note").textContent="";
+}
+document.getElementById("send").addEventListener("click",function(){
+  var t="Assalomu alaykum! Buyurtma:\n",s=0,any=false;
+  items.forEach(function(it){var q=cart[it.id]||0;if(q){any=true;s+=q*it.p;t+="• "+it.n+" × "+q+"\n"}});
+  var note=document.getElementById("note");
+  if(!any){note.textContent="Avval mahsulot tanlang.";return}
+  var nm=document.getElementById("name").value.trim(),ph=document.getElementById("phone").value.trim();
+  var del=document.getElementById("mode").value==="yetkazish",ad=document.getElementById("address").value.trim();
+  if(!nm||!ph){note.textContent="Ism va telefonni kiriting.";return}
+  if(del&&!ad){note.textContent="Yetkazish uchun manzilni kiriting.";return}
+  var fee=(del&&s<100000)?10000:0,cm=document.getElementById("comment").value.trim();
+  t+="Jami: "+fmt(s+fee)+(fee?" (yetkazish "+fmt(fee)+" bilan)":"")+"\n"+nm+", "+ph+"\n"+(del?"Yetkazish: "+ad:"Oʻzim olib ketaman")+(cm?"\nIzoh: "+cm:"");
+  var ok=function(){note.textContent="Nusxalandi! Endi Telegram yoki SMS orqali yuboring."};
+  try{navigator.clipboard.writeText(t).then(ok,function(){note.textContent=t})}catch(e){note.textContent=t}
+});
+render();
+var cat="Hammasi";
+function filt(){
+  var q=document.getElementById("search").value.toLowerCase(),shown=0;
+  document.querySelectorAll(".item").forEach(function(c){
+    var ok=(cat==="Hammasi"||c.dataset.cat===cat)&&c.querySelector("h3").textContent.toLowerCase().indexOf(q)>-1;
+    c.hidden=!ok;if(ok)shown++;
+  });
+  document.getElementById("none").hidden=shown>0;
+}
+document.getElementById("chips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  cat=b.textContent;
+  this.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  filt();
+});
+document.getElementById("search").addEventListener("input",filt);
+document.getElementById("mode").addEventListener("change",function(){
+  document.getElementById("addr").hidden=this.value!=="yetkazish";render();
+});
+document.getElementById("theme").addEventListener("click",function(){
+  var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+});
+</script>
+</body>
+</html>
